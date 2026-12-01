@@ -7,6 +7,8 @@ namespace Vigia.API.Controllers;
 [Route("[controller]")]
 public class HealthCheckController : ControllerBase
 {
+    // Sem token: monitoramento externo chama esta rota. A FallbackPolicy exige usuário autenticado no resto.
+    [AllowAnonymous]
     [HttpGet]
     public IActionResult Get()
     {

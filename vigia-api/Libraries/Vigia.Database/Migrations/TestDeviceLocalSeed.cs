@@ -7,10 +7,10 @@ namespace Vigia.Database.Migrations;
 
 internal static class TestDeviceLocalSeed
 {
-    public static void Apply(VigiaDbContext db, ILogger? logger)
+    public static void Apply(VigiaDbContext db, ILogger? logger, bool includeEdgeTestDevice = true)
     {
         User admin = EnsureAdmin(db);
-        int createdDevices = EnsureDevices(db);
+        int createdDevices = EnsureDevices(db, includeEdgeTestDevice);
         bool linked = EnsureMembership(db, admin);
         db.SaveChanges();
 
@@ -18,9 +18,9 @@ internal static class TestDeviceLocalSeed
             return;
 
         logger?.LogInformation(
-            "Seed DEBUG: {CreatedCount} device(s); edge={EdgeId}; mockPool={MockCount}; admin={UserId}",
+            "Seed MockDevices: {CreatedCount} device(s); edge={EdgeId}; mockPool={MockCount}; admin={UserId}",
             createdDevices,
-            TestDeviceSeed.Id,
+            includeEdgeTestDevice ? TestDeviceSeed.Id : null,
             MockDevicesSeed.All.Count,
             TestDeviceSeed.OwnerId);
     }
@@ -51,11 +51,11 @@ internal static class TestDeviceLocalSeed
         return admin;
     }
 
-    private static int EnsureDevices(VigiaDbContext db)
+    private static int EnsureDevices(VigiaDbContext db, bool includeEdgeTestDevice)
     {
         int created = 0;
 
-        if (!db.Devices.Any(d => d.Id == TestDeviceSeed.Id))
+        if (includeEdgeTestDevice && !db.Devices.Any(d => d.Id == TestDeviceSeed.Id))
         {
             db.Devices.Add(TestDeviceSeed.Create());
             created++;

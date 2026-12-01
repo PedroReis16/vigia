@@ -90,9 +90,8 @@ builder.Services.AddSingleton<IClipAssemblyQueue>(sp => sp.GetRequiredService<Cl
 builder.Services.AddSingleton<IClipAssembler, FfmpegClipAssembler>();
 builder.Services.AddTransient<IClipIngestService, ClipIngestService>();
 builder.Services.AddHostedService<ClipAssemblyWorker>();
-#if DEBUG
-builder.Services.AddHostedService<SeedDeviceFramesWorker>();
-#endif
+if (Vigia.Models.Seed.MockDevicesOptions.From(builder.Configuration).Enabled)
+    builder.Services.AddHostedService<SeedDeviceFramesWorker>();
 builder.Services.AddSignalR();
 
 builder.Services.AddSingleton<JwtConverterService>(); // Singleton para Encode e Decode de tokens JWT

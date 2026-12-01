@@ -14,10 +14,7 @@ using Vigia.Fiware.Models.ServiceDTOs;
 using Vigia.Fiware.Models.SubscriptionDTOs;
 using Vigia.Models.Entities;
 using Vigia.Models.Enums;
-
-#if DEBUG
 using Vigia.Models.Seed;
-#endif
 
 namespace Vigia.Fiware.Services;
 
@@ -951,10 +948,10 @@ internal class FiwareService : IFiwareService
         return string.Equals(device.EntityName, defaultEntity, StringComparison.OrdinalIgnoreCase);
     }
 
-#if DEBUG
-    public async Task<bool> EnsureSeedDeviceAsync()
+    public async Task<bool> EnsureSeedDeviceAsync(bool includeEdgeTestDevice)
     {
-        bool allReady = await RegisterSensorAsync(TestDeviceSeed.Id, TestDeviceSeed.Name);
+        bool allReady = !includeEdgeTestDevice
+            || await RegisterSensorAsync(TestDeviceSeed.Id, TestDeviceSeed.Name);
 
         foreach (MockDeviceDefinition definition in MockDevicesSeed.All)
         {
@@ -968,7 +965,6 @@ internal class FiwareService : IFiwareService
 
         return allReady;
     }
-#endif
 
     public async Task<bool> RegisterSensorAsync(Guid deviceId, string deviceName)
     {

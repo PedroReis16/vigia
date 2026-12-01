@@ -1,9 +1,11 @@
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Vigia.Database.Contracts;
 using Vigia.Fiware.Contracts;
 using Vigia.Models.Entities;
+using Vigia.Models.Seed;
 
 namespace Vigia.Fiware.BackgroundJobs;
 
@@ -88,20 +90,24 @@ public class FiwareServiceJob(ILogger<FiwareServiceJob> logger, IServiceScopeFac
                         "Reconciliação de {Count} device(s) do banco com o FIWARE concluída",
                         toProvision.Count);
 
-#if DEBUG
                     //5. Garante o pool mock (mesmo da seed do banco) no IoT Agent / Orion
-                    bool seedDeviceReady = await fiwareService.EnsureSeedDeviceAsync();
-                    if (!seedDeviceReady)
+                    MockDevicesOptions mockDevices = MockDevicesOptions.From(
+                        scope.ServiceProvider.GetRequiredService<IConfiguration>());
+                    if (mockDevices.Enabled)
                     {
-                        _logger.LogWarning(
-                            "Tentativa {Attempt}/{MaxAttempts}: não foi possível garantir o pool mock no FIWARE",
-                            attempt,
-                            maxAttempts);
-                        continue;
-                    }
+                        bool seedDeviceReady = await fiwareService.EnsureSeedDeviceAsync(
+                            mockDevices.IncludeEdgeTestDevice);
+                        if (!seedDeviceReady)
+                        {
+                            _logger.LogWarning(
+                                "Tentativa {Attempt}/{MaxAttempts}: não foi possível garantir o pool mock no FIWARE",
+                                attempt,
+                                maxAttempts);
+                            continue;
+                        }
 
-                    _logger.LogInformation("Pool mock provisionado/confirmado no FIWARE com sucesso");
-#endif
+                        _logger.LogInformation("Pool mock provisionado/confirmado no FIWARE com sucesso");
+                    }
                     return;
                 }
             }

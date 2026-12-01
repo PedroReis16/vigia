@@ -39,6 +39,17 @@ public class TestDeviceLocalSeedTests
     }
 
     [Fact]
+    public void Apply_WithoutEdgeTestDevice_SeedsOnlyMockPool()
+    {
+        using VigiaDbContext context = CreateContext();
+
+        TestDeviceLocalSeed.Apply(context, logger: null, includeEdgeTestDevice: false);
+
+        Assert.Equal(MockDevicesSeed.All.Count, context.Devices.Count());
+        Assert.DoesNotContain(context.Devices, d => d.Id == TestDeviceSeed.Id);
+    }
+
+    [Fact]
     public void MockPool_NeverIncludesEdgeTestDevice()
     {
         Assert.DoesNotContain(MockDevicesSeed.All, d => d.Id == TestDeviceSeed.Id);

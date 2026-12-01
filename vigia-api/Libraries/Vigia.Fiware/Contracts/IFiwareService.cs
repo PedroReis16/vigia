@@ -42,13 +42,12 @@ public interface IFiwareService
     /// </summary>
     Task<bool> EnsureDevicesProvisionedAsync(IReadOnlyCollection<(Guid DeviceId, string DeviceName)> devices);
 
-#if DEBUG
     /// <summary>
     /// Garante que o pool mock (<c>MockDevicesSeed</c>) esteja provisionado
     /// no IoT Agent, com registration de comandos e subscrições do Orion. Idempotente.
+    /// Só roda com <c>MockDevices:Enabled</c>.
     /// </summary>
-    Task<bool> EnsureSeedDeviceAsync();
-#endif
+    Task<bool> EnsureSeedDeviceAsync(bool includeEdgeTestDevice);
 
     Task DeleteSensorAsync(Guid id, string name);
     Task<bool> SendCommandAsync(string deviceName, DeviceCommands command, string? commandValue = null);

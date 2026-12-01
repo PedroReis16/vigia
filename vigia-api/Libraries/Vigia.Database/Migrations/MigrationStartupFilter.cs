@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Vigia.Models.Seed;
 
 namespace Vigia.Database.Migrations;
 
@@ -15,6 +17,8 @@ public class MigrationStartupFilter<TContext> : IStartupFilter where TContext : 
                 using (IServiceScope scope = app.ApplicationServices.CreateScope())
                 {
                     ILogger<MigrationStartupFilter<TContext>>? logger = scope.ServiceProvider.GetService<ILogger<MigrationStartupFilter<TContext>>>();
+                    MockDevicesOptions mockDevices = MockDevicesOptions.From(
+                        scope.ServiceProvider.GetRequiredService<IConfiguration>());
                     try
                     {
                         foreach (TContext context in scope.ServiceProvider.GetServices<TContext>())
@@ -22,10 +26,8 @@ public class MigrationStartupFilter<TContext> : IStartupFilter where TContext : 
                             context.Database.SetCommandTimeout(0);
                             context.Database.Migrate();
 
-#if DEBUG
-                            if (context is VigiaDbContext db)
-                                TestDeviceLocalSeed.Apply(db, logger);
-#endif
+                            if (mockDevices.Enabled && context is VigiaDbContext db)
+                                TestDeviceLocalSeed.Apply(db, logger, mockDevices.IncludeEdgeTestDevice);
                         }
                     }
                     catch (Exception ex)

@@ -1,11 +1,10 @@
-#if DEBUG
 using Vigia.API.Contracts.CacheServices;
 using Vigia.API.Seed;
 
 namespace Vigia.API.Services;
 
 /// <summary>
-/// Em DEBUG, garante thumbnail no Redis para o pool mock quando offline.
+/// Com MockDevices:Enabled, garante thumbnail no Redis para o pool mock quando offline.
 /// Não sobrescreve frames já presentes (ex.: worker a enviar JPEG).
 /// </summary>
 internal sealed class SeedDeviceFramesWorker(
@@ -64,4 +63,3 @@ internal sealed class SeedDeviceFramesWorker(
             logger.LogInformation("Thumbnails seed aplicadas a {Count} device(s)", seeded);
     }
 }
-#endif

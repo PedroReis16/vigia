@@ -206,7 +206,7 @@ public class DeviceCertificateAuthorityTests : IDisposable
         public Task<bool> SyncSubscriptionsAsync() => Task.FromResult(true);
         public Task<bool> RegisterSensorAsync(Guid deviceId, string deviceName) => Task.FromResult(true);
         public Task<bool> EnsureDevicesProvisionedAsync(IReadOnlyCollection<(Guid DeviceId, string DeviceName)> devices) => Task.FromResult(true);
-        public Task<bool> EnsureSeedDeviceAsync() => Task.FromResult(true);
+        public Task<bool> EnsureSeedDeviceAsync(bool includeEdgeTestDevice) => Task.FromResult(true);
         public Task DeleteSensorAsync(Guid id, string name) => Task.CompletedTask;
         public Task<bool> SendCommandAsync(string deviceName, DeviceCommands command, string? commandValue = null) => Task.FromResult(true);
         public Task<(List<IotAgentDeviceDTO> Devices, int TotalCount)> ListDevicesPageAsync(int offset, int limit) =>

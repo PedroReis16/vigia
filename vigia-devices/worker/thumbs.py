@@ -13,6 +13,7 @@ import cv2  # type: ignore
 import numpy as np
 
 from worker.frame_bus import FrameBus
+from worker.http_headers import api_headers
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +66,7 @@ def upload_thumbnail(api_base_url: str, device_id: str, frame: np.ndarray) -> bo
         url,
         data=body,
         method="POST",
-        headers={"Content-Type": content_type},
+        headers=api_headers(content_type),
     )
     try:
         with urlopen(request, timeout=_HTTP_TIMEOUT_S) as response:

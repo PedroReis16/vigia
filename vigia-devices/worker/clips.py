@@ -14,6 +14,8 @@ from urllib.request import Request, urlopen
 import cv2  # type: ignore
 import numpy as np
 
+from worker.http_headers import api_headers
+
 logger = logging.getLogger(__name__)
 
 MAX_FRAME_COUNT = 4096
@@ -30,7 +32,7 @@ def _http_json(url: str, payload: bytes, content_type: str) -> None:
         url,
         data=payload,
         method="POST",
-        headers={"Content-Type": content_type},
+        headers=api_headers(content_type),
     )
     with urlopen(request, timeout=_HTTP_TIMEOUT_S) as response:
         if response.status < 200 or response.status >= 300:
@@ -97,7 +99,7 @@ def upload_clip_session(
                 frame_url,
                 data=data,
                 method="POST",
-                headers={"Content-Type": "image/png"},
+                headers=api_headers("image/png"),
             )
             with urlopen(request, timeout=_HTTP_TIMEOUT_S) as response:
                 if response.status < 200 or response.status >= 300:

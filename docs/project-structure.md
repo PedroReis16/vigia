@@ -437,10 +437,10 @@ O `vigia-bootstrap` permanece o release `bootstrap` da placa. O `interface` é o
 | `web-release.yml` | Manual | Build Angular → Cloudflare Pages (`vigia-web` / `vigiadeteccoes.com.br`) → tag rolling `web` |
 | `bootstrap-pipeline.yml` | Manual | Test amd64 → build ARM64 → `vigia-bootstrap-deploy.zip` → tag rolling `bootstrap` |
 | `onboard-release.yml` | Manual | Build ARM64 → deploy zip + OTA tarball → tag rolling `onboard`; upload opcional para API |
-| `mobile-release.yml` | Manual | Preflight → security → quality → tests → APK assinado → Google Drive (`GDRIVE_*`) → tag rolling `mobile` |
+| `mobile-release.yml` | Manual | Preflight → security → quality → tests → APK assinado → tag rolling `mobile` |
 | `validate-project.yml` | Reusable (`workflow_call`) | Validação SemVer de tags para projetos `onboard`/`api` |
 
-**Scripts auxiliares:** `.github/scripts/install-liblgpio.sh`, `hydrate-firebase-options.sh`, `upload-apk-gdrive.py`
+**Scripts auxiliares:** `.github/scripts/install-liblgpio.sh`, `hydrate-firebase-options.sh`
 
 ---
 
@@ -693,6 +693,7 @@ flowchart LR
 
 ## 9. Changelog Técnico
 
+- [2026-12-03] Mobile release: removido o upload do APK para o Google Drive; publicação só na Release rolling `mobile` (`.github/workflows/mobile-release.yml`, `.github/scripts/upload-apk-gdrive.py` removido)
 - [2026-12-03] vigia_ui: l10n no Flutter 3.50 — `flutter.generate: false`→`true` (a build falha no target `gen_localizations` sem a flag) e `header` com ignore de `deprecated_member_use` no `l10n.yaml`; arquivos `lib/l10n` regenerados (a lista legada volta ao gerado, sem uso); delegates do app seguem em `l10n_extension.dart` (`vigia_ui/pubspec.yaml`, `l10n.yaml`, `lib/l10n/`)
 - [2026-12-03] vigia_ui: SAST l10n — removida a lista `localizationsDelegates` do `app_localizations.dart` gerado (usos deprecados de `GlobalMaterial/CupertinoLocalizations`); delegates ficam só em `l10n_extension.dart`, prefixados (`material_ui.`/`cupertino_ui.`) (`vigia_ui/lib/l10n/`)
 - [2026-12-03] vigia_ui: fix teste `auth_page` no CI — delegates de localização montados em arquivo não gerado (`l10n_extension.dart`: `appLocalizationsDelegates`, usados por `main`/`pump_app`) e `flutter.generate: false` (arquivos `lib/l10n` versionados; regeneração automática no checkout limpo revertia os delegates para os legados e o locale `pt` ficava sem suporte) (`vigia_ui/pubspec.yaml`, `l10n.yaml`, `lib/l10n/`, `lib/main.dart`, `test/helpers/pump_app.dart`)

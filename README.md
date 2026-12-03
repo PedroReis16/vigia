@@ -198,7 +198,7 @@ Cada componente tem um workflow de release **manual** (`workflow_dispatch`) no G
 | Worker de simulação | `worker-release.yml` | `worker` | Imagem `pedroreis16/vigia-devices:latest` | VM (Docker), redeploy via Portainer |
 | Serviço da placa | `onboard-release.yml` | `onboard` | `vigia-onboard-deploy.zip` | Raspberry Pi 5 |
 | Bootstrap (legado) | `bootstrap-pipeline.yml` | `bootstrap` | `vigia-bootstrap-deploy.zip` | Raspberry Pi 5 |
-| App mobile | `mobile-release.yml` | `mobile` | APK assinado | Google Drive |
+| App mobile | `mobile-release.yml` | `mobile` | APK assinado | GitHub Release |
 
 ### Secrets do GitHub Actions
 
@@ -310,6 +310,6 @@ Configurações opcionais (`FRAME_RATE`, `CLASSIFIER`, `YOLO_MODEL`) podem ser d
 ### Mobile (`mobile`)
 
 1. Execute o workflow **mobile-release**.
-2. O pipeline passa por preflight, verificação de segredos, análise estática e testes, gera o APK assinado com `production.env` e o publica na pasta do Google Drive configurada em `GDRIVE_FOLDER_ID`.
-3. Baixe o APK dessa pasta e instale no aparelho Android (é preciso permitir a instalação de fontes desconhecidas).
+2. O pipeline passa por preflight, verificação de segredos, análise estática e testes, gera o APK assinado com `production.env` e o publica na GitHub Release rolling `mobile`.
+3. Baixe o APK dessa release e instale no aparelho Android (é preciso permitir a instalação de fontes desconhecidas).
 4. No iOS não há release automatizada: o build é feito localmente pelo Xcode, com um iPhone conectado, usando `flutter run --release`. O push (FCM) está disponível apenas no Android.

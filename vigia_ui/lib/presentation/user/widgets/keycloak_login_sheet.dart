@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vigia_ui/data/services/keycloak_authorize.dart';
 import 'package:vigia_ui/domain/DTOs/user_credentials.dart';

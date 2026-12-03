@@ -45,7 +45,7 @@ O VIGIA é um sistema doméstico de monitoramento de quedas que combina disposit
 
 ### Mobile
 
-- **Framework:** Flutter / Dart 3.12+
+- **Framework:** Flutter ≥3.47 / Dart 3.13+; UI via pacotes `material_ui`/`cupertino_ui` (substitutos de `flutter/material.dart`/`cupertino.dart`, deprecados após v3.47.0-0.0.pre)
 - **Estado:** Riverpod + code generation
 - **Navegação:** go_router
 - **HTTP:** dio
@@ -693,6 +693,9 @@ flowchart LR
 
 ## 9. Changelog Técnico
 
+- [2026-12-03] vigia_ui: SAST l10n — removida a lista `localizationsDelegates` do `app_localizations.dart` gerado (usos deprecados de `GlobalMaterial/CupertinoLocalizations`); delegates ficam só em `l10n_extension.dart`, prefixados (`material_ui.`/`cupertino_ui.`) (`vigia_ui/lib/l10n/`)
+- [2026-12-03] vigia_ui: fix teste `auth_page` no CI — delegates de localização montados em arquivo não gerado (`l10n_extension.dart`: `appLocalizationsDelegates`, usados por `main`/`pump_app`) e `flutter.generate: false` (arquivos `lib/l10n` versionados; regeneração automática no checkout limpo revertia os delegates para os legados e o locale `pt` ficava sem suporte) (`vigia_ui/pubspec.yaml`, `l10n.yaml`, `lib/l10n/`, `lib/main.dart`, `test/helpers/pump_app.dart`)
+- [2026-12-03] vigia_ui: migração `flutter/material.dart`→`material_ui` e `flutter/cupertino.dart`→`cupertino_ui` (deps + piso Flutter ≥3.47/Dart ^3.13; delegates Material/Cupertino do l10n gerado vêm dos pacotes novos, `flutter_localizations` só com `hide` deles) (`vigia_ui/pubspec.yaml`, `lib/`, `test/`)
 - [2026-11-20] Stream local no emulador Android: MediaMTX anuncia `10.0.2.2` nos candidatos ICE; WHEP marca erro se o peer falhar após o negotiate (`mediamtx.yml`, `whep_live_session` Flutter/web)
 - [2026-11-20] Listagem de devices: `TestDeviceSeed` (Câmera Teste) sempre primeiro (`DevicesDao.GetUserDevicesAsync`)
 - [2026-11-20] API DEBUG: seed de thumbnails só para o pool mock, com JPEGs de capturas reais; edge sem seed (`SeedDeviceFramesWorker`, `Seed/Frames`, `extract_seed_frames.py`)

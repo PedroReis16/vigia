@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vigia_ui/presentation/shell/vigia_logo_hero.dart';
 
 /// Full-bleed primary surface with the Vigia logo centered.

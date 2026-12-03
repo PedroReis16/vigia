@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vigia_ui/domain/enums/device_rooms.dart';
 import 'package:vigia_ui/domain/helpers/converters.dart';

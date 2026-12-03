@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vigia_ui/domain/DTOs/user_profile.dart';
 import 'package:vigia_ui/presentation/settings/providers/user_profile_provider.dart';

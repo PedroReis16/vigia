@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:vigia_ui/domain/enums/clip_status.dart';
 import 'package:vigia_ui/domain/plan/plan_view.dart';

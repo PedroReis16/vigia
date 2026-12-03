@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vigia_ui/core/theme/app_assets.dart';
 
 /// Shared logo sizes for Auth, AppBar, and the Auth↔Shell morph overlay.

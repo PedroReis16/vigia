@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vigia_ui/presentation/shell/vigia_logo_hero.dart';
 
 /// Morphs a full-screen primary veil into the AppBar (or vice-versa).

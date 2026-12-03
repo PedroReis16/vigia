@@ -1,3 +1,10 @@
+# NOTA: em lib/l10n/app_localizations.dart (gerado), a lista
+# `localizationsDelegates` foi removida à mão: ela usava os delegates
+# Material/Cupertino legados/deprecados de flutter_localizations. Os
+# delegates usados pelo app/testes vivem em l10n_extension.dart
+# (appLocalizationsDelegates, de material_ui/cupertino_ui). Para regenerar:
+# `generate: true` temporário no pubspec, `flutter gen-l10n`, remover a
+# lista recriada pelo gerador e voltar `generate: false`.
 arb-dir: lib/l10n
 template-arb-file: app_pt.arb
 output-localization-file: app_localizations.dart

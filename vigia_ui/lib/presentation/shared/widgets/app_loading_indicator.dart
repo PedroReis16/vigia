@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Branded Material spinner used on all platforms (no Cupertino adaptive).
 class AppLoadingIndicator extends StatelessWidget {

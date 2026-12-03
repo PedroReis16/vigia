@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vigia_ui/presentation/shell/auth_to_shell_transition.dart';
 import 'package:vigia_ui/presentation/shell/auth_transition_warm_up.dart';
 

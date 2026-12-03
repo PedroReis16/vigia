@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vigia_ui/domain/profile_initials.dart';
 
 class ProfileAvatar extends StatelessWidget {

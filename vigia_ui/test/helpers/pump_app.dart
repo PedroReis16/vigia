@@ -1,14 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vigia_ui/core/theme/app_theme.dart';
 import 'package:vigia_ui/l10n/app_localizations.dart';
+import 'package:vigia_ui/l10n/l10n_extension.dart';
 
 /// Shared localizations + locale for widget tests.
 List<LocalizationsDelegate<dynamic>> get testLocalizationDelegates =>
-    AppLocalizations.localizationsDelegates;
+    appLocalizationsDelegates;
 
 List<Locale> get testSupportedLocales => AppLocalizations.supportedLocales;
 

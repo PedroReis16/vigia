@@ -693,6 +693,7 @@ flowchart LR
 
 ## 9. Changelog Técnico
 
+- [2026-12-03] vigia_ui: l10n no Flutter 3.50 — `flutter.generate: false`→`true` (a build falha no target `gen_localizations` sem a flag) e `header` com ignore de `deprecated_member_use` no `l10n.yaml`; arquivos `lib/l10n` regenerados (a lista legada volta ao gerado, sem uso); delegates do app seguem em `l10n_extension.dart` (`vigia_ui/pubspec.yaml`, `l10n.yaml`, `lib/l10n/`)
 - [2026-12-03] vigia_ui: SAST l10n — removida a lista `localizationsDelegates` do `app_localizations.dart` gerado (usos deprecados de `GlobalMaterial/CupertinoLocalizations`); delegates ficam só em `l10n_extension.dart`, prefixados (`material_ui.`/`cupertino_ui.`) (`vigia_ui/lib/l10n/`)
 - [2026-12-03] vigia_ui: fix teste `auth_page` no CI — delegates de localização montados em arquivo não gerado (`l10n_extension.dart`: `appLocalizationsDelegates`, usados por `main`/`pump_app`) e `flutter.generate: false` (arquivos `lib/l10n` versionados; regeneração automática no checkout limpo revertia os delegates para os legados e o locale `pt` ficava sem suporte) (`vigia_ui/pubspec.yaml`, `l10n.yaml`, `lib/l10n/`, `lib/main.dart`, `test/helpers/pump_app.dart`)
 - [2026-12-03] vigia_ui: migração `flutter/material.dart`→`material_ui` e `flutter/cupertino.dart`→`cupertino_ui` (deps + piso Flutter ≥3.47/Dart ^3.13; delegates Material/Cupertino do l10n gerado vêm dos pacotes novos, `flutter_localizations` só com `hide` deles) (`vigia_ui/pubspec.yaml`, `lib/`, `test/`)

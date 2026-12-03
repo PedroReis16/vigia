@@ -70,12 +70,14 @@ flutter_launcher_icons:
   adaptive_icon_foreground: "assets/images/vigia_icon.png"
 
 flutter:
-  # Arquivos gerados em lib/l10n são versionados (sem a lista de delegates
-  # legados do gerador; ver l10n_extension.dart); regeneração automática no
-  # pub get/build do CI os reverteria. Para atualizar traduções: volte
-  # temporariamente para `generate: true`, rode `flutter gen-l10n`,
-  # remova a lista recriada e retorne a `false` (ver l10n.yaml).
-  generate: false
+  # Obrigatório desde o Flutter 3.50: com `l10n.yaml` presente, a build roda
+  # o target gen_localizations e falha sem esta flag. Os arquivos gerados em
+  # lib/l10n são versionados e regenerados no pub get/build; a lista
+  # `localizationsDelegates` deles (delegates legados de flutter_localizations)
+  # NÃO é usada — o app usa `appLocalizationsDelegates`, de
+  # l10n_extension.dart, com os delegates de material_ui/cupertino_ui
+  # (ver l10n.yaml).
+  generate: true
   uses-material-design: true
   assets:
     - assets/

@@ -1,10 +1,14 @@
-# NOTA: em lib/l10n/app_localizations.dart (gerado), a lista
-# `localizationsDelegates` foi removida à mão: ela usava os delegates
-# Material/Cupertino legados/deprecados de flutter_localizations. Os
-# delegates usados pelo app/testes vivem em l10n_extension.dart
-# (appLocalizationsDelegates, de material_ui/cupertino_ui). Para regenerar:
-# `generate: true` temporário no pubspec, `flutter gen-l10n`, remover a
-# lista recriada pelo gerador e voltar `generate: false`.
+# NOTA: os arquivos gerados em lib/l10n (regenerados no pub get/build, pois
+# o pubspec usa `generate: true`) trazem a lista `localizationsDelegates`
+# com os delegates Material/Cupertino legados/deprecados de
+# flutter_localizations. Essa lista NÃO é usada: os delegates do app/testes
+# vivem em l10n_extension.dart (appLocalizationsDelegates, de
+# material_ui/cupertino_ui). O `header` abaixo faz o gerador ignorar o
+# deprecated_member_use no arquivo gerado (workaround oficial da breaking
+# change de material_ui/cupertino_ui no Flutter 3.50, até o gen-l10n gerar
+# os delegates novos). Para atualizar traduções: edite os .arb e rode
+# `flutter gen-l10n`.
+header: '// ignore_for_file: deprecated_member_use'
 arb-dir: lib/l10n
 template-arb-file: app_pt.arb
 output-localization-file: app_localizations.dart

@@ -372,18 +372,19 @@ jobs:
           DEST="$SERVICE_PATH/production.env"
           if [ -z "${MOBILE_PRODUCTION_ENV:-}" ]; then
             echo "::warning::Secret MOBILE_PRODUCTION_ENV não configurado; usando production.env do repositório."
-            exit 0
+          else
+            printf '%s\n' "$MOBILE_PRODUCTION_ENV" > "$DEST"
+            echo "✓ production.env hidratado ($(wc -l < "$DEST") linhas)."
           fi
-          printf '%s\n' "$MOBILE_PRODUCTION_ENV" > "$DEST"
-          if ! grep -q '^API_URL=' "$DEST"; then
-            echo "::error::MOBILE_PRODUCTION_ENV deve conter a linha API_URL=..."
-            exit 1
-          fi
-          if ! grep -q '^STREAM_BASE_URL=' "$DEST"; then
-            echo "::error::MOBILE_PRODUCTION_ENV deve conter a linha STREAM_BASE_URL=..."
-            exit 1
-          fi
-          echo "✓ production.env hidratado ($(wc -l < "$DEST") linhas)."
+          # Sem estes valores o APK instala mas não loga (KEYCLOAK_URL vazio =
+          # "Erro ao fazer login" ao tocar em Entrar). Falhar aqui, não no aparelho.
+          for key in API_URL STREAM_BASE_URL KEYCLOAK_URL KEYCLOAK_REALM KEYCLOAK_CLIENT_ID; do
+            if ! grep -Eq "^${key}=[^[:space:]]+" "$DEST"; then
+              echo "::error::$DEST sem $key não vazio — defina no secret MOBILE_PRODUCTION_ENV ou no arquivo do repositório."
+              exit 1
+            fi
+          done
+          echo "✓ production.env validado (API, stream e Keycloak presentes)."
 
       - name: Hidratar google-services.json a partir do secret
         env:

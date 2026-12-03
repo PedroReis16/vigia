@@ -128,6 +128,9 @@ class _AuthPageState extends ConsumerState<AuthPage>
   Future<void> _openKeycloak() async {
     if (_openingLogin) return;
     if (Environments.keycloakUrl.isEmpty) {
+      // Erro de configuração da build (env sem KEYCLOAK_URL), não de credencial:
+      // sem o log, o snackbar genérico parece falha de login do usuário.
+      debugPrint('[Keycloak] KEYCLOAK_URL vazio — login indisponível nesta build');
       _showLoginError();
       return;
     }

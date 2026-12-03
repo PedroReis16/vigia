@@ -693,6 +693,7 @@ flowchart LR
 
 ## 9. Changelog Técnico
 
+- [2026-12-03] vigia_ui: teste `production_env_test` alinhado ao desenho do secret — o arquivo versionado é fallback e pode trazer `KEYCLOAK_URL` vazio (o valor vem de `MOBILE_PRODUCTION_ENV`); o teste exige as chaves declaradas e os defaults não-secretos preenchidos, e o gate do APK final continua na hidratação do `mobile-release.yml` (`vigia_ui/test/domain/production_env_test.dart`)
 - [2026-12-03] vigia_ui: fix login na build instalada — `production.env` trazia `KEYCLOAK_URL` vazio (issuer prod `https://vigiadeteccoes.com.br/auth` já existia no deploy) e o app mostrava só o erro genérico ao tocar em Entrar; `mobile-release.yml` passa a exigir `API_URL`/`STREAM_BASE_URL`/`KEYCLOAK_URL`/`KEYCLOAK_REALM`/`KEYCLOAK_CLIENT_ID` não vazios no env final, com teste de regressão do arquivo (`vigia_ui/production.env`, `vigia_ui/test/domain/production_env_test.dart`, `.github/workflows/mobile-release.yml`)
 - [2026-12-03] Mobile release: removido o upload do APK para o Google Drive; publicação só na Release rolling `mobile` (`.github/workflows/mobile-release.yml`, `.github/scripts/upload-apk-gdrive.py` removido)
 - [2026-12-03] vigia_ui: l10n no Flutter 3.50 — `flutter.generate: false`→`true` (a build falha no target `gen_localizations` sem a flag) e `header` com ignore de `deprecated_member_use` no `l10n.yaml`; arquivos `lib/l10n` regenerados (a lista legada volta ao gerado, sem uso); delegates do app seguem em `l10n_extension.dart` (`vigia_ui/pubspec.yaml`, `l10n.yaml`, `lib/l10n/`)

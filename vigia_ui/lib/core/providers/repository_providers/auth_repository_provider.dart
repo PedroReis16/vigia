@@ -7,6 +7,6 @@ part 'auth_repository_provider.g.dart';
 
 @riverpod
 AuthRepository authRepository(Ref ref) => AuthRepository(
-      ref.watch(keycloakAuthClientProvider),
-      ref.watch(dioProvider),
-    );
+  ref.watch(keycloakAuthClientProvider),
+  ref.watch(dioProvider),
+);

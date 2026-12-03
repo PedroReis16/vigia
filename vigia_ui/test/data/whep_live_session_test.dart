@@ -39,7 +39,9 @@ void main() {
 
   group('WhepLiveSession.close', () {
     test('marks isClosed synchronously and is idempotent', () async {
-      final session = WhepLiveSession(whepUrl: 'http://example.test/live/x/whep');
+      final session = WhepLiveSession(
+        whepUrl: 'http://example.test/live/x/whep',
+      );
 
       expect(session.isClosed, isFalse);
 
@@ -55,7 +57,9 @@ void main() {
     });
 
     test('notifies listeners when close begins', () async {
-      final session = WhepLiveSession(whepUrl: 'http://example.test/live/x/whep');
+      final session = WhepLiveSession(
+        whepUrl: 'http://example.test/live/x/whep',
+      );
       var notifications = 0;
       session.addListener(() => notifications++);
 

@@ -29,7 +29,8 @@ class UserNotification {
       type: json['type']?.toString() ?? 'fall',
       title: json['title']?.toString() ?? '',
       body: json['body']?.toString() ?? '',
-      createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? '')?.toLocal() ??
+      createdAt:
+          DateTime.tryParse(json['createdAt']?.toString() ?? '')?.toLocal() ??
           DateTime.now(),
       read: json['read'] == true,
       readAt: DateTime.tryParse(json['readAt']?.toString() ?? '')?.toLocal(),
@@ -38,10 +39,7 @@ class UserNotification {
 }
 
 class NotificationInbox {
-  const NotificationInbox({
-    required this.items,
-    required this.unreadCount,
-  });
+  const NotificationInbox({required this.items, required this.unreadCount});
 
   final List<UserNotification> items;
   final int unreadCount;
@@ -50,15 +48,20 @@ class NotificationInbox {
     final rawItems = json['items'];
     final items = rawItems is List
         ? rawItems
-            .whereType<Map>()
-            .map((item) => UserNotification.fromJson(Map<String, dynamic>.from(item)))
-            .toList()
+              .whereType<Map>()
+              .map(
+                (item) =>
+                    UserNotification.fromJson(Map<String, dynamic>.from(item)),
+              )
+              .toList()
         : <UserNotification>[];
 
     final unread = json['unreadCount'];
     return NotificationInbox(
       items: items,
-      unreadCount: unread is int ? unread : int.tryParse(unread?.toString() ?? '') ?? 0,
+      unreadCount: unread is int
+          ? unread
+          : int.tryParse(unread?.toString() ?? '') ?? 0,
     );
   }
 }

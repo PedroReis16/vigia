@@ -28,9 +28,7 @@ void main() {
     addTearDown(() => pendingInviteStoreOverride = null);
 
     final container = ProviderContainer(
-      overrides: [
-        deviceShareActionsProvider.overrideWith(_ExpiredShare.new),
-      ],
+      overrides: [deviceShareActionsProvider.overrideWith(_ExpiredShare.new)],
     );
     addTearDown(container.dispose);
     container.read(pendingInviteTokenProvider.notifier).setToken('tok');

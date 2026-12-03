@@ -39,9 +39,7 @@ void main() {
 
     test('throws FormatException for incomplete payload', () {
       expect(
-        () => DeviceIdentity.fromJson({
-          'device_id': 'ble-device-3',
-        }),
+        () => DeviceIdentity.fromJson({'device_id': 'ble-device-3'}),
         throwsA(isA<FormatException>()),
       );
 

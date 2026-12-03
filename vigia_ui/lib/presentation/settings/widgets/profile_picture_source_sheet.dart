@@ -35,7 +35,8 @@ Future<ImageSource?> showProfilePictureSourceSheet(BuildContext context) {
                 key: const Key('profile-picture-gallery'),
                 leading: const Icon(Icons.photo_library_outlined),
                 title: Text(t.profilePictureGallery),
-                onTap: () => Navigator.of(sheetContext).pop(ImageSource.gallery),
+                onTap: () =>
+                    Navigator.of(sheetContext).pop(ImageSource.gallery),
               ),
             ],
           ),

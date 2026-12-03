@@ -3,9 +3,5 @@ class NewDevice {
   final String name;
   final String macAddress;
 
-  NewDevice({
-    required this.id,
-    required this.name,
-    required this.macAddress,
-  });
+  NewDevice({required this.id, required this.name, required this.macAddress});
 }

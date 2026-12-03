@@ -1,7 +1,9 @@
 String profileInitials(String name, String email) {
   final trimmedName = name.trim();
   final trimmedEmail = email.trim();
-  final parts = trimmedName.split(RegExp(r'\s+')).where((part) => part.isNotEmpty);
+  final parts = trimmedName
+      .split(RegExp(r'\s+'))
+      .where((part) => part.isNotEmpty);
   final nameIsEmail = trimmedName.toLowerCase() == trimmedEmail.toLowerCase();
   final nameParts = parts.toList();
 

@@ -52,12 +52,12 @@ class AuthSession extends _$AuthSession {
     String? accessToken;
     String? refreshToken;
     try {
-      accessToken = await tokenStorage
-          .getAccessToken()
-          .timeout(const Duration(seconds: 2));
-      refreshToken = await tokenStorage
-          .getRefreshToken()
-          .timeout(const Duration(seconds: 2));
+      accessToken = await tokenStorage.getAccessToken().timeout(
+        const Duration(seconds: 2),
+      );
+      refreshToken = await tokenStorage.getRefreshToken().timeout(
+        const Duration(seconds: 2),
+      );
     } catch (_) {}
 
     final pushCoordinator = ref.read(pushNotificationCoordinatorProvider);

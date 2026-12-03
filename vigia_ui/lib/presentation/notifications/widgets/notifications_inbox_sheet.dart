@@ -13,10 +13,7 @@ Future<void> showNotificationsInboxSheet(BuildContext context) {
     showDragHandle: true,
     builder: (context) {
       final height = MediaQuery.sizeOf(context).height * 0.72;
-      return SizedBox(
-        height: height,
-        child: const NotificationsInboxSheet(),
-      );
+      return SizedBox(height: height, child: const NotificationsInboxSheet());
     },
   );
 }
@@ -37,10 +34,7 @@ class NotificationsInboxSheet extends ConsumerWidget {
           child: Row(
             children: [
               Expanded(
-                child: Text(
-                  'Notificações',
-                  style: theme.textTheme.titleLarge,
-                ),
+                child: Text('Notificações', style: theme.textTheme.titleLarge),
               ),
               TextButton(
                 onPressed: () =>

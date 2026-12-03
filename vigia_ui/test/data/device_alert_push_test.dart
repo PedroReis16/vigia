@@ -11,7 +11,10 @@ void main() {
       deviceIdFromAlertData({'type': 'device_offline', 'deviceId': 'device-2'}),
       'device-2',
     );
-    expect(deviceIdFromAlertData({'type': 'other', 'deviceId': 'device-1'}), isNull);
+    expect(
+      deviceIdFromAlertData({'type': 'other', 'deviceId': 'device-1'}),
+      isNull,
+    );
     expect(deviceIdFromAlertData({'type': 'device_offline'}), isNull);
   });
 }

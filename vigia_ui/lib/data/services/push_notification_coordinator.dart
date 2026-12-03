@@ -33,7 +33,8 @@ const _androidDeviceStatusChannel = AndroidNotificationChannel(
   importance: Importance.high,
 );
 
-bool isDeviceAlertType(String? type) => type == 'fall' || type == 'device_offline';
+bool isDeviceAlertType(String? type) =>
+    type == 'fall' || type == 'device_offline';
 
 String? deviceIdFromAlertData(Map<String, dynamic> data) {
   if (!isDeviceAlertType(data['type']?.toString())) return null;

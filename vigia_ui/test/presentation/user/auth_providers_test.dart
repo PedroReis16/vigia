@@ -148,56 +148,50 @@ void main() {
       },
     );
 
-    test(
-      'signOut clears the session even when remote logout fails',
-      () async {
-        final storage = FakeTokenStorage(
-          accessToken: 'access',
-          refreshToken: 'refresh',
-        );
-        final container = ProviderContainer(
-          overrides: [
-            tokenStorageProvider.overrideWithValue(storage),
-            authRepositoryProvider.overrideWith((ref) => _LogoutStatus(500)),
-          ],
-        );
-        addTearDown(container.dispose);
+    test('signOut clears the session even when remote logout fails', () async {
+      final storage = FakeTokenStorage(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+      );
+      final container = ProviderContainer(
+        overrides: [
+          tokenStorageProvider.overrideWithValue(storage),
+          authRepositoryProvider.overrideWith((ref) => _LogoutStatus(500)),
+        ],
+      );
+      addTearDown(container.dispose);
 
-        await container.read(authSessionProvider.future);
-        await container.read(authSessionProvider.notifier).signOut();
+      await container.read(authSessionProvider.future);
+      await container.read(authSessionProvider.notifier).signOut();
 
-        expect(storage.accessToken, isNull);
-        expect(storage.refreshToken, isNull);
-        expect(container.read(authSessionProvider).asData?.value, isFalse);
-      },
-    );
+      expect(storage.accessToken, isNull);
+      expect(storage.refreshToken, isNull);
+      expect(container.read(authSessionProvider).asData?.value, isFalse);
+    });
 
-    test(
-      'signOut returns while remote logout is still hanging',
-      () async {
-        final storage = FakeTokenStorage(
-          accessToken: 'access',
-          refreshToken: 'refresh',
-        );
-        final container = ProviderContainer(
-          overrides: [
-            tokenStorageProvider.overrideWithValue(storage),
-            authRepositoryProvider.overrideWith((ref) => _HangingLogout()),
-          ],
-        );
-        addTearDown(container.dispose);
+    test('signOut returns while remote logout is still hanging', () async {
+      final storage = FakeTokenStorage(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+      );
+      final container = ProviderContainer(
+        overrides: [
+          tokenStorageProvider.overrideWithValue(storage),
+          authRepositoryProvider.overrideWith((ref) => _HangingLogout()),
+        ],
+      );
+      addTearDown(container.dispose);
 
-        await container.read(authSessionProvider.future);
-        await container
-            .read(authSessionProvider.notifier)
-            .signOut()
-            .timeout(const Duration(seconds: 1));
+      await container.read(authSessionProvider.future);
+      await container
+          .read(authSessionProvider.notifier)
+          .signOut()
+          .timeout(const Duration(seconds: 1));
 
-        expect(storage.accessToken, isNull);
-        expect(storage.refreshToken, isNull);
-        expect(container.read(authSessionProvider).asData?.value, isFalse);
-      },
-    );
+      expect(storage.accessToken, isNull);
+      expect(storage.refreshToken, isNull);
+      expect(container.read(authSessionProvider).asData?.value, isFalse);
+    });
 
     test('clearSession clears tokens and marks session false', () async {
       final storage = FakeTokenStorage(
